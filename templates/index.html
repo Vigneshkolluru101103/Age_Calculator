@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Age Calculator</h1>
+        <div class="calculator">
+            <form method="POST">
+                <div class="input-group">
+                    <label for="birthdate">Enter your birthdate:</label>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+                <button type="submit">Calculate Age</button>
+            </form>
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            {% if calculated %}
+            <div class="result">
+                <h2>Your Age is:</h2>
+                <div class="age-boxes">
+                    <div class="age-box">
+                        <span class="number">{{ years }}</span>
+                        <span class="label">Years</span>
+                    </div>
+                    <div class="age-box">
+                        <span class="number">{{ months }}</span>
+                        <span class="label">Months</span>
+                    </div>
+                    <div class="age-box">
+                        <span class="number">{{ days }}</span>
+                        <span class="label">Days</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html> 
